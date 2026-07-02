@@ -14,12 +14,15 @@
 // batchexecute `oCPfdb` RPC, search via ds:4. App Store via the public iTunes lookup + RSS.
 
 const MARKET_LABELS = { in: "India", us: "United States", gb: "United Kingdom",
-  ae: "UAE", sg: "Singapore", au: "Australia", ca: "Canada" };
+  ca: "Canada", au: "Australia", ae: "UAE", sg: "Singapore", de: "Germany",
+  fr: "France", nl: "Netherlands", br: "Brazil", mx: "Mexico", id: "Indonesia",
+  ph: "Philippines", sa: "Saudi Arabia", ng: "Nigeria", za: "South Africa", jp: "Japan" };
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
   "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 const N_REVIEWS = 4;            // how many real reviews to surface
 const REVIEW_MAXLEN = 280;
 const CATEGORY_N = 5;          // named peers to surface
+const MIN_ABOVE = 3;           // show the competitor set once this many comparable peers are clearly ahead
 const CATEGORY_HITS = 30;       // search depth
 const MIN_CATEGORY_INSTALLS = 50000;   // floor: a real competitor, not a fringe listing
 const PEER_BAND_FACTORS = [10, 31, 100];   // install proximity bands (±1, ~1.5, ±2 OOM)
@@ -402,7 +405,7 @@ async function categorySet(appId, subjectRating, developer, market, subjectInsta
   const subjN = installsNum(subjectInstalls);
   const comparable = peerBand(field, subjN);
   const above = comparable.filter((a) => a.rating > subjectRating);
-  if (above.length * 2 <= comparable.length) return null;       // only pitch when the MAJORITY are above
+  if (above.length < MIN_ABOVE) return null;                    // show once a few comparable peers are clearly ahead
 
   if (subjN) {
     const ref = Math.log10(Math.max(subjN, 1));
