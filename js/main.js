@@ -739,7 +739,14 @@
     var segBtns = document.querySelectorAll('.spd-seg-btn');
 
     segBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (e) {
+        // A real click clears any auto-demo state first, so the visitor's
+        // first input starts a clean read of their own.
+        if (e && e.isTrusted) {
+          spdUserTouched = true;
+          if (spdDemoApplied) resetSpdDemo();
+        }
+
         var group = btn.getAttribute('data-group');
         var val   = parseInt(btn.getAttribute('data-value'), 10);
 
@@ -764,6 +771,79 @@
 
     // Initial render
     renderSPD();
+
+    // ── Auto-demo ──
+    // The instrument used to sit dark ("—" everywhere) until touched, which
+    // read as unfinished. On scroll-in, an example scenario plays so the
+    // panel demonstrates itself; the first real click clears it.
+    var spdDemoApplied = false;
+    var spdUserTouched = false;
+    var spdDemoTimers  = [];
+
+    function spdSelect(group, val) {
+      spdState[group] = val;
+      document.querySelectorAll('.spd-seg-btn[data-group="' + group + '"]').forEach(function (b) {
+        var on = parseInt(b.getAttribute('data-value'), 10) === val;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderSPD();
+    }
+
+    function resetSpdDemo() {
+      if (!spdDemoApplied) return;
+      spdDemoApplied = false;
+      spdDemoTimers.forEach(clearTimeout);
+      spdDemoTimers = [];
+      Object.keys(spdState).forEach(function (k) { spdState[k] = null; });
+      document.querySelectorAll('.spd-seg-btn.is-active').forEach(function (b) {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      var note = document.getElementById('spd-demo-note');
+      if (note) note.remove();
+      renderSPD();
+    }
+
+    function runSpdDemo() {
+      if (spdUserTouched || spdDemoApplied) return;
+      spdDemoApplied = true;
+
+      var controls = document.querySelector('#diagnostic-section .spd-controls');
+      if (controls && !document.getElementById('spd-demo-note')) {
+        var note = document.createElement('p');
+        note.id = 'spd-demo-note';
+        note.className = 'spd-demo-note';
+        note.textContent = 'Example scenario shown — tap any input to make it yours';
+        controls.insertBefore(note, controls.firstChild);
+      }
+
+      var seq = [['rating', 1], ['scale', 3], ['stability', 2], ['acquisition', 2], ['confidence', 1]];
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduce) {
+        seq.forEach(function (st) { if (spdDemoApplied) spdSelect(st[0], st[1]); });
+        return;
+      }
+
+      seq.forEach(function (st, i) {
+        spdDemoTimers.push(setTimeout(function () {
+          if (spdDemoApplied) spdSelect(st[0], st[1]);
+        }, 420 + i * 520));
+      });
+    }
+
+    (function initSpdDemo() {
+      var section = document.getElementById('diagnostic-section');
+      if (!section || !segBtns.length) return;
+      if (!('IntersectionObserver' in window)) return;
+      var demoObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { runSpdDemo(); demoObs.unobserve(en.target); }
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+      demoObs.observe(section);
+    }());
 
     // ── Email capture (FormSubmit AJAX — no page redirect) ──
     var captureBtn   = document.getElementById('spd-capture-btn');
@@ -800,7 +880,7 @@
           negative_review_stability: (s.stability === null ? 'Not specified' : s.stability),
           acquisition_environment: (s.acquisition === null ? 'Not specified' : s.acquisition),
           operational_confidence: (s.confidence === null ? 'Not specified' : s.confidence),
-          source: 'Storefront Pressure Diagnostic'
+          source: 'Storefront Pressure Diagnostic' + (spdDemoApplied ? ' (example values — visitor did not change inputs)' : '')
         };
 
         fetch('https://formsubmit.co/ajax/hello@rienvor.com', {
@@ -954,7 +1034,7 @@
     '.diagnostic',
     '.case-study', '.case-chart', '.work-mandate-group',
     '.snapshots-section', '.snapshots-grid',
-    '.trust-strip', '.footer-inner'
+    '.trust-strip', '.stat-band', '.footer-inner'
   ];
 
   // Add .reveal class to matched elements (if not already present)
@@ -1161,5 +1241,233 @@
     input.addEventListener('input', update);
     update();
   })();
+
+  // =========================================
+  // 12. COUNT-UP — [data-countup]
+  // Numbers animate to their value on scroll-in. The markup holds the
+  // FINAL value, so no-JS and reduced-motion visitors see the truth.
+  // data-countup="70" data-countup-from="0" data-countup-decimals="0"
+  // =========================================
+  (function () {
+    var els = document.querySelectorAll('[data-countup]');
+    if (!els.length) return;
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function eio(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
+
+    function animate(el) {
+      var target = parseFloat(el.getAttribute('data-countup'));
+      if (isNaN(target)) return;
+      var from = el.hasAttribute('data-countup-from') ? parseFloat(el.getAttribute('data-countup-from')) : 0;
+      var dec  = parseInt(el.getAttribute('data-countup-decimals') || '0', 10);
+      if (reduce) { el.textContent = target.toFixed(dec); return; }
+
+      var dur = 1400, t0 = null;
+      function frame(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        el.textContent = (from + (target - from) * eio(p)).toFixed(dec);
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    if ('IntersectionObserver' in window && !reduce) {
+      var cuObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { animate(en.target); cuObs.unobserve(en.target); }
+        });
+      }, { threshold: 0.5 });
+      els.forEach(function (el) { cuObs.observe(el); });
+    }
+    // No IO / reduced motion: markup already shows the final value.
+  }());
+
+  // =========================================
+  // 13. HERO DEVICE — 3D phone
+  // CSS owns the entrance spin + idle sway; JS runs the screen story
+  // (rating climbing 3.8 → 4.8) and pointer tilt on fine pointers.
+  // =========================================
+  (function () {
+    var device = document.querySelector('[data-phone3d]');
+    if (!device) return;
+
+    var reduce   = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var screen   = device.querySelector('.phone-screen');
+    var ratingEl = device.querySelector('[data-phone-rating]');
+
+    function playScreen() {
+      if (playScreen.running) return;
+      if (screen) screen.classList.add('is-live'); // CSS: bars grow, stars fill, trend draws
+      if (!ratingEl) return;
+      if (reduce) { ratingEl.textContent = '4.8'; return; }
+
+      playScreen.running = true;
+      var from = 3.8, to = 4.8, dur = 2000, t0 = null;
+      function eio(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
+      function frame(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        ratingEl.textContent = (from + (to - from) * eio(p)).toFixed(1);
+        if (p < 1) { requestAnimationFrame(frame); } else { playScreen.running = false; }
+      }
+      ratingEl.textContent = from.toFixed(1);
+      requestAnimationFrame(frame);
+    }
+
+    if (reduce) {
+      playScreen();
+    } else {
+      // Let the entrance spin land first
+      setTimeout(playScreen, 1500);
+    }
+
+    // ── Reactive interaction ──
+    // The phone is a hand-spinnable object: drag (mouse or touch) rotates
+    // it freely through full turns, a flick coasts on momentum, and it then
+    // settles to a full turn and hands the transform back to the idle sway.
+    // Fine pointers additionally get a hover tilt; double-click replays the
+    // screen story.
+    var stage = device.closest('.hero-device');
+    var scene = device.closest('.phone-scene');
+    if (!stage) return;
+
+    var finePointer = window.matchMedia &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // Rest pose mirrors the CSS (reduced motion poses the phone statically)
+    var restY = reduce ? -14 : 0;
+    var restX = reduce ? 3 : 0;
+
+    var rotY = restY, rotX = restX;
+    var velY = 0;
+    var dragging = false;
+    var momentumRaf = null;
+    var settleTimer = null;
+    var mode = 'idle'; // idle | hover | drag | momentum | settle
+    var lastX = 0, lastY = 0;
+
+    function applyTransform() {
+      device.style.transform =
+        'rotateY(' + rotY.toFixed(2) + 'deg) rotateX(' + rotX.toFixed(2) + 'deg)';
+    }
+
+    function stopMomentum() {
+      if (momentumRaf) { cancelAnimationFrame(momentumRaf); momentumRaf = null; }
+    }
+
+    function settle() {
+      mode = 'settle';
+      stopMomentum();
+      // Snap to the nearest full turn so the hand-off back to the CSS sway
+      // (which resumes from the rest pose) is invisible.
+      var turns = Math.round((rotY - restY) / 360);
+      rotY = restY + turns * 360;
+      rotX = restX;
+      device.classList.remove('is-dragging');
+      device.classList.add('is-settling');
+      applyTransform();
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(function () {
+        if (mode !== 'settle') return;
+        device.classList.remove('is-settling', 'is-tilting');
+        device.style.transform = '';
+        rotY = restY;
+        rotX = restX;
+        mode = 'idle';
+      }, 680);
+    }
+
+    function momentum() {
+      mode = 'momentum';
+      function step() {
+        velY *= 0.945;
+        rotY += velY;
+        rotX *= 0.92;
+        applyTransform();
+        if (Math.abs(velY) > 0.12) {
+          momentumRaf = requestAnimationFrame(step);
+        } else {
+          momentumRaf = null;
+          settle();
+        }
+      }
+      momentumRaf = requestAnimationFrame(step);
+    }
+
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      mode = 'drag';
+      stopMomentum();
+      if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
+      device.classList.remove('is-settling');
+      device.classList.add('is-tilting', 'is-dragging');
+      if (scene) {
+        scene.classList.add('has-interacted', 'is-grabbing');
+      }
+      lastX = e.clientX;
+      lastY = e.clientY;
+      velY = 0;
+      applyTransform();
+      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* older engines */ }
+    });
+
+    stage.addEventListener('pointermove', function (e) {
+      if (dragging) {
+        var dx = e.clientX - lastX;
+        var dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        rotY += dx * 0.45;
+        rotX = Math.max(-18, Math.min(18, rotX - dy * 0.22));
+        // Smoothed release velocity, in degrees per frame
+        velY = 0.75 * velY + 0.25 * (dx * 0.45);
+        applyTransform();
+        return;
+      }
+
+      // Hover tilt — fine pointers, only while nothing else owns the phone
+      if (!finePointer || reduce) return;
+      if (mode !== 'idle' && mode !== 'hover') return;
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      mode = 'hover';
+      device.classList.add('is-tilting');
+      rotY = x * 26;
+      rotX = -y * 14;
+      applyTransform();
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      try { stage.releasePointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      if (scene) scene.classList.remove('is-grabbing');
+      if (!reduce && Math.abs(velY) > 0.8) {
+        device.classList.add('is-dragging'); // keep transitions off while coasting
+        momentum();
+      } else {
+        settle();
+      }
+    }
+
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    stage.addEventListener('mouseleave', function () {
+      if (mode === 'hover') settle();
+    });
+
+    // Double-click replays the screen story
+    stage.addEventListener('dblclick', function () {
+      if (!screen || playScreen.running) return;
+      screen.classList.remove('is-live');
+      if (ratingEl) ratingEl.textContent = '3.8';
+      void screen.offsetWidth; // reflow so the width/stroke transitions restart
+      playScreen();
+    });
+  }());
 
 }());

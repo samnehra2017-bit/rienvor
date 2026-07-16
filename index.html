@@ -36,7 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=10">
 
   <script type="application/ld+json">
   {
@@ -131,14 +131,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="hamburger-bar" aria-hidden="true"></span>
       </button>
       <nav id="main-navigation" class="main-nav" aria-label="Primary navigation">
-        <a href="/" class="active" aria-current="page">Home</a>
         <a href="/about">About</a>
         <a href="/services">Services</a>
         <a href="/work">Work</a>
         <a href="/blog">Insights</a>
-        <a href="/health-check">Rating Check</a>
-        <a href="/ask">Ask</a>
         <a href="/contact">Contact</a>
+        <a href="/health-check" class="nav-cta">Check your rating</a>
       </nav>
     </div>
   </header>
@@ -148,28 +146,125 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <main id="main-content">
 
-    <section class="hero" aria-labelledby="hero-heading">
+    <section class="hero hero--home" aria-labelledby="hero-heading">
       <div class="hero-visual-bg" aria-hidden="true">
         <img src="images/hero-visual.webp" alt="" fetchpriority="high">
       </div>
-      <div class="container hero-content">
-        <p class="hero-eyebrow">Play Store ratings recovery &amp; management<span class="eyebrow-extended"> for app publishers and funded digital businesses</span></p>
-        <h1 id="hero-heading">Stronger ratings.<br>Lower acquisition cost.<br><em>Founder&#8209;led.</em></h1>
-        <p class="hero-subhead">Ratings recovery &amp; management, with monthly rating intelligence.</p>
-        <div class="hero-buttons">
-          <a href="/contact" class="btn btn-primary" data-track="hero-cta">Request a private assessment</a>
-          <a href="/health-check" class="btn btn-ghost" data-track="hero-health-check">Check your rating — free</a>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Play Store ratings recovery &amp; management<span class="eyebrow-extended"> for app publishers and funded digital businesses</span></p>
+          <h1 id="hero-heading">Stronger ratings.<br>Lower acquisition cost.<br><em>Founder&#8209;led.</em></h1>
+          <p class="hero-subhead">Ratings recovery &amp; management, with monthly rating intelligence.</p>
+          <div class="hero-buttons">
+            <a href="/contact" class="btn btn-primary" data-track="hero-cta">Request a private assessment</a>
+            <a href="/health-check" class="btn btn-ghost" data-track="hero-health-check">Check your rating — free</a>
+          </div>
+          <p class="hero-microcopy">Replies within 24 hours · no pitch on a first call</p>
+        </div>
+
+        <div class="hero-device" aria-hidden="true">
+          <div class="phone-scene">
+            <div class="phone-spin">
+              <div class="phone3d" data-phone3d>
+                <div class="phone-thick">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="phone-back">
+                  <span class="phone-cam"></span>
+                  <span class="phone-back-brand">RIENVOR</span>
+                </div>
+                <div class="phone-face">
+                  <div class="phone-screen">
+                    <div class="ps-statusbar"><span>9:41</span><span class="ps-sig"><i></i><i></i><i></i></span></div>
+                    <div class="ps-app-head">
+                      <div class="ps-app-icon">&#9733;</div>
+                      <div class="ps-app-meta">
+                        <span class="ps-app-name">Your app</span>
+                        <span class="ps-app-dev">Play Store listing</span>
+                      </div>
+                    </div>
+                    <div class="ps-rating-block">
+                      <span class="ps-rating-value" data-phone-rating>4.8</span>
+                      <div class="ps-rating-side">
+                        <span class="ps-stars"><span class="ps-stars-base">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="ps-stars-fill" data-phone-stars>&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>
+                        <span class="ps-rating-count">100K+ reviews</span>
+                      </div>
+                    </div>
+                    <div class="ps-bars">
+                      <div class="ps-bar"><span>5</span><i><b style="--w:86%"></b></i></div>
+                      <div class="ps-bar"><span>4</span><i><b style="--w:9%"></b></i></div>
+                      <div class="ps-bar"><span>3</span><i><b style="--w:3%"></b></i></div>
+                      <div class="ps-bar"><span>2</span><i><b style="--w:1.4%"></b></i></div>
+                      <div class="ps-bar"><span>1</span><i><b style="--w:1.2%"></b></i></div>
+                    </div>
+                    <div class="ps-install">Install</div>
+                    <div class="ps-trend">
+                      <svg viewBox="0 0 100 26" preserveAspectRatio="none"><path class="ps-trend-path" d="M2 22 C 25 21, 42 19, 58 12 S 88 4, 98 3"/></svg>
+                      <span>held above the 4.0 line</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="phone-float phone-float--a">
+                  <span class="pf-num">3.8 &rarr; 4.2</span>
+                  <span class="pf-label">recovered &amp; held</span>
+                </div>
+                <div class="phone-float phone-float--b">
+                  <span class="pf-num">4.0</span>
+                  <span class="pf-label">install-conversion line</span>
+                </div>
+              </div>
+            </div>
+            <p class="phone-hint">Drag to spin</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="trust-strip" id="trust-strip" aria-label="Practice principles">
-      <span>Sub-4.0 ratings recovered &amp; held</span>
-      <span class="trust-sep" aria-hidden="true">·</span>
-      <span>70+ app mandates</span>
-      <span class="trust-sep" aria-hidden="true">·</span>
-      <span>Confidential by design</span>
-    </div>
+    <section class="stat-band" id="trust-strip" aria-label="Practice at a glance">
+      <div class="container">
+        <div class="stat-band-grid">
+          <div class="stat-tile">
+            <span class="stat-value"><span data-countup="70">70</span>+</span>
+            <span class="stat-label">App mandates to date</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-value"><span data-countup="4.2" data-countup-from="3.6" data-countup-decimals="1">4.2</span>&ndash;4.5</span>
+            <span class="stat-label">Band recoveries are held in</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-value"><span data-countup="100">100</span>K+</span>
+            <span class="stat-label">Review bases worked at scale</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-value">1:1</span>
+            <span class="stat-label">Founder-led &amp; confidential</span>
+          </div>
+        </div>
+        <div class="category-strip" aria-label="Categories worked across">
+          <p class="category-strip-label">Mandates across</p>
+          <div class="category-marquee">
+            <div class="category-track">
+              <span>Consumer finance</span>
+              <span>Payments &amp; utilities</span>
+              <span>Gaming</span>
+              <span>News &amp; media</span>
+              <span>Education</span>
+              <span>Travel &amp; mobility</span>
+              <span>E-commerce</span>
+              <span>Lifestyle &amp; astrology</span>
+              <span data-dup aria-hidden="true">Consumer finance</span>
+              <span data-dup aria-hidden="true">Payments &amp; utilities</span>
+              <span data-dup aria-hidden="true">Gaming</span>
+              <span data-dup aria-hidden="true">News &amp; media</span>
+              <span data-dup aria-hidden="true">Education</span>
+              <span data-dup aria-hidden="true">Travel &amp; mobility</span>
+              <span data-dup aria-hidden="true">E-commerce</span>
+              <span data-dup aria-hidden="true">Lifestyle &amp; astrology</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="proof-band" aria-labelledby="proof-band-heading">
       <div class="container">
@@ -204,7 +299,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="case-metric-arrow" aria-hidden="true">&rarr;</div>
           <div class="case-metric case-metric--accent">
             <span class="case-metric-label">Rating, after</span>
-            <span class="case-metric-value">4.2</span>
+            <span class="case-metric-value" data-countup="4.2" data-countup-from="3.8" data-countup-decimals="1">4.2</span>
           </div>
           <div class="case-metric">
             <span class="case-metric-label">Timeframe</span>
@@ -590,7 +685,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="/contact" class="btn btn-primary" data-track="footer-cta">Request a private assessment</a>
             <a href="/about" class="btn btn-ghost">About the practice</a>
           </div>
-          <p class="trust-contact">Or reach out directly at <a href="mailto:hello@rienvor.com" data-track="email-contact">hello@rienvor.com</a></p>
+          <p class="trust-contact">Or reach out directly at <a href="mailto:hello@rienvor.com" data-track="email-contact">hello@rienvor.com</a> &mdash; replies within 24 hours.</p>
         </div>
       </div>
     </section>
@@ -612,6 +707,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li><a href="/services">Services</a></li>
               <li><a href="/work">Work</a></li>
               <li><a href="/blog">Insights</a></li>
+              <li><a href="/health-check">Rating Check</a></li>
               <li><a href="/ask">Ask</a></li>
               <li><a href="/faq">FAQ</a></li>
               <li><a href="/contact">Contact</a></li>
@@ -641,7 +737,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
-  <script src="js/main.js?v=8" defer></script>
+  <script src="js/main.js?v=10" defer></script>
   <script src="js/ask-bubble.js?v=1" defer></script>
   <script src="js/ask.js?v=1" defer></script>
 </body>
