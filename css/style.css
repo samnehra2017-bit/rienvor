@@ -5416,3 +5416,269 @@ html[data-theme="light"] .main-nav .nav-cta {
 @media (prefers-reduced-motion: reduce) {
   .phone3d.is-settling { transition: transform 0.2s ease; }
 }
+
+/* =========================================
+   BLOG — grouped sections
+   ========================================= */
+/* Section headers live inside the posts grid — span the full row */
+.blog-posts-grid .section-header {
+  grid-column: 1 / -1;
+  margin-bottom: var(--sp-2);
+}
+
+/* The two groups read as one flow */
+.blog-posts-grid--secondary {
+  padding-top: var(--sp-4);
+}
+
+/* =========================================
+   REPORT EXTRACT (Services) — illustrative
+   monthly rating-intelligence card
+   ========================================= */
+.report-extract {
+  padding: var(--sp-12) 0;
+  position: relative;
+}
+
+.report-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  max-width: 880px;
+  margin-inline: auto;
+  box-shadow: var(--shadow-md);
+}
+
+.report-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--sp-3);
+}
+
+.report-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.report-sub {
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  flex-wrap: wrap;
+}
+
+.redact-bar {
+  display: inline-block;
+  width: 74px;
+  height: 0.85em;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--text-soft),
+    var(--text-soft) 3px,
+    transparent 3px,
+    transparent 5px
+  );
+  opacity: 0.55;
+  vertical-align: middle;
+}
+
+.report-badge {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.85rem;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+
+.report-block {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3);
+  min-width: 0;
+}
+
+.report-block--wide {
+  grid-column: 1 / -1;
+}
+
+.report-block-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-soft);
+  margin-bottom: var(--sp-2);
+}
+
+.report-rating-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.report-rating {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-delta {
+  font-size: var(--text-xs);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.report-spark {
+  width: 100%;
+  height: 34px;
+  display: block;
+  margin: var(--sp-2) 0 var(--sp-1);
+}
+
+.report-spark-ref {
+  stroke: var(--text-soft);
+  stroke-width: 0.75;
+  opacity: 0.5;
+}
+
+.report-spark-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  transition: stroke-dashoffset 1.6s ease 0.3s;
+}
+
+.report-extract.visible .report-spark-path {
+  stroke-dashoffset: 0;
+}
+
+.report-note {
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.report-theme,
+.report-comp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.45rem 0;
+}
+
+.report-theme span,
+.report-comp-row span {
+  flex: 0 0 46%;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.report-theme i,
+.report-comp-row i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.14);
+  overflow: hidden;
+  display: block;
+}
+
+.report-theme b,
+.report-comp-row b {
+  display: block;
+  height: 100%;
+  width: 5%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(201, 168, 76, 0.55), var(--accent));
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.report-extract.visible .report-theme b,
+.report-extract.visible .report-comp-row b {
+  width: var(--w, 5%);
+}
+
+.report-comp-row em {
+  flex-shrink: 0;
+  font-style: normal;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  width: 2.6em;
+  text-align: right;
+}
+
+.report-comp-row--you span,
+.report-comp-row--you em {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.report-foot {
+  margin: var(--sp-3) 0 0;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+.report-foot a {
+  color: var(--accent);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+@media (max-width: 768px) {
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-theme span,
+  .report-comp-row span {
+    flex-basis: 52%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-spark-path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .report-theme b,
+  .report-comp-row b {
+    width: var(--w, 5%);
+    transition: none;
+  }
+}

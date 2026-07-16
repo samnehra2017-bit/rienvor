@@ -177,70 +177,6 @@
     'social-presence': {
       title: 'Ratings recovery & management',
       body: 'Recovering, stabilising, and maintaining the Play Store rating — the rating layer treated as the unit of work, separate from the product itself. Built on mandates across 70+ apps: recoveries from 3.6–3.8 baselines into the 4.2–4.5 range, held month over month on review bases past 100,000. Structural work, not crisis PR.'
-    },
-    seo: {
-      title: 'SEO',
-      body: 'Search visibility is the long-term discipline of making a brand discoverable when intent is already present. Done correctly, SEO compounds authority rather than buying temporary attention.'
-    },
-    app: {
-      title: 'App campaigns',
-      body: 'User acquisition for mobile apps — CPI, CPR, CPA models. We target high-intent users, optimise creatives, and scale cost-efficiently, turning installs into profitable actions.'
-    },
-    social: {
-      title: 'Social media handling',
-      body: 'Full management of your social channels: strategy, content creation, daily engagement, and performance analysis. Followers converted into customers, silently and effectively.'
-    },
-    cpi: {
-      title: 'CPI',
-      body: 'Cost Per Install — a transparent model for app user acquisition. We focus on quality installs that actually engage and convert, not cheap volume.'
-    },
-    cpr: {
-      title: 'CPR',
-      body: 'Cost Per Registration — optimised for actions that matter, not just clicks. Every registration is a step toward valuable user behaviour.'
-    },
-    cpa: {
-      title: 'CPA',
-      body: 'Cost Per Action — the most performance-driven model. You pay only for completed events, aligning our incentives directly with your ROI.'
-    },
-    'organic-growth': {
-      title: 'Organic growth',
-      body: 'Sustainable, compounding visibility built on quality content, technical excellence, and genuine authority. The opposite of rented traffic.'
-    },
-    'strategic-advisory': {
-      title: 'Strategic advisory',
-      body: 'Principal-level counsel for founders and operators. We help navigate growth, reputation, capital allocation, and high-stakes decisions — discreetly.'
-    },
-    'reputation-management': {
-      title: 'Reputation management',
-      body: 'Considered, effective shaping of public perception, stakeholder trust, and narrative. Essential for premium brands and private companies.'
-    },
-    'founder-led': {
-      title: 'Principal-led',
-      body: 'You work directly with the principal — no intermediaries, no layers, only experienced strategic oversight and execution.'
-    },
-    'digital-strategy': {
-      title: 'Digital strategy',
-      body: 'A coherent roadmap that aligns digital channels, technology, and operations with your business goals. No random tactics, only integrated execution.'
-    },
-    'growth-efficiency': {
-      title: 'Growth efficiency',
-      body: 'Scaling revenue without multiplying complexity or cost. Systems designed to let you grow faster while spending less.'
-    },
-    'stakeholder-trust': {
-      title: 'Stakeholder trust',
-      body: 'The invisible asset that determines your freedom to operate. We help you build, protect, and leverage trust with investors, regulators, and partners.'
-    },
-    'capital-allocation': {
-      title: 'Capital allocation',
-      body: 'Deciding where to invest for maximum long-term return. We bring clarity to your most consequential financial decisions.'
-    },
-    'authority-building': {
-      title: 'Authority building',
-      body: 'Establishing your brand as the go-to reference in your field. Through content, partnerships, and earned visibility, we build recognition that compounds.'
-    },
-    'conversion-optimization': {
-      title: 'Conversion optimisation',
-      body: 'Turning visitors into customers. We remove friction, test rigorously, and boost ROI from existing traffic.'
     }
   };
 
@@ -1034,7 +970,7 @@
     '.diagnostic',
     '.case-study', '.case-chart', '.work-mandate-group',
     '.snapshots-section', '.snapshots-grid',
-    '.trust-strip', '.stat-band', '.footer-inner'
+    '.trust-strip', '.stat-band', '.report-extract', '.footer-inner'
   ];
 
   // Add .reveal class to matched elements (if not already present)
