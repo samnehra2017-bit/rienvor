@@ -15,7 +15,35 @@
 
 import { healthCheck, publicPayload, parseInput, InputError } from "./_engine.js";
 
-const CACHE_TTL = 6 * 3600;     // seconds
+const CACHE_TTL = 6 * 3600;      // seconds
+const RATE_LIMIT = 7;            // checks per IP per rolling day
+const RATE_WINDOW = 24 * 3600;   // seconds
+
+function clientIp(request) {
+  return request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "";
+}
+
+// Soft per-IP daily limit built on the edge Cache API. Deliberately lightweight: it's a
+// friction layer to keep the free tool from being run as an unlimited service, not a hard
+// security control. Non-atomic and per-colo by design, and it fails OPEN — an unknown IP or
+// any cache error never blocks a genuine user.
+async function rateLimited(cache, ip) {
+  if (!ip) return false;
+  const day = Math.floor(Date.now() / (RATE_WINDOW * 1000));
+  const req = new Request(`https://hc.rienvor.com/rl/${encodeURIComponent(ip)}/${day}`);
+  let count = 0;
+  try {
+    const hit = await cache.match(req);
+    if (hit) count = parseInt(await hit.text(), 10) || 0;
+  } catch (e) { return false; }
+  if (count >= RATE_LIMIT) return true;
+  try {
+    await cache.put(req, new Response(String(count + 1), {
+      headers: { "Content-Type": "text/plain", "Cache-Control": `max-age=${RATE_WINDOW}` },
+    }));
+  } catch (e) { /* best effort — never block on a write failure */ }
+  return false;
+}
 
 function corsHeaders() {
   return {
@@ -38,17 +66,17 @@ export function onRequestOptions() {
 
 export function onRequestGet({ request }) {
   const u = new URL(request.url);
-  return handle(u.searchParams.get("link") || "", u.searchParams.get("country") || "", u.searchParams.get("debug"));
+  return handle(u.searchParams.get("link") || "", u.searchParams.get("country") || "", u.searchParams.get("debug"), clientIp(request));
 }
 
 export async function onRequestPost({ request }) {
   const u = new URL(request.url);
   let body = {};
   try { body = await request.json(); } catch (e) { /* empty/invalid -> handled below */ }
-  return handle((body && body.link) || "", (body && body.country) || "", u.searchParams.get("debug"));
+  return handle((body && body.link) || "", (body && body.country) || "", u.searchParams.get("debug"), clientIp(request));
 }
 
-async function handle(link, country, debug) {
+async function handle(link, country, debug, ip) {
   link = (link || "").trim();
   country = (country || "").trim();
   if (!link) return json(400, { ok: false, error: "Paste a Play Store or App Store link." });
@@ -61,6 +89,17 @@ async function handle(link, country, debug) {
     key = `${p.storeKey}:${p.appId}:${p.cc}`;
 
     const cache = caches.default;
+
+    // Soft daily cap per IP. A cached hit still counts — the point is to discourage running
+    // the free tool as an unlimited service, not just to save a scrape.
+    if (await rateLimited(cache, ip)) {
+      return json(200, {
+        ok: false,
+        rateLimited: true,
+        error: "You've hit today's limit for free rating checks. Try again tomorrow — or get in touch if you'd like a deeper, ongoing read.",
+      });
+    }
+
     const cacheReq = new Request(`https://hc.rienvor.com/cache/${encodeURIComponent(key)}`);
     const hit = await cache.match(cacheReq);
     if (hit) {
