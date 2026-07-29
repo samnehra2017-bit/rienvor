@@ -36,7 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 
   <script type="application/ld+json">
   {
@@ -217,6 +217,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <p class="work-note case-study-note">Representative mandate &nbsp;·&nbsp; Client identity confidential &nbsp;·&nbsp; Figures shared with consent · The results are real.</p>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- SECOND FEATURED CASE — small-scale, fast recovery (interactive) -->
+    <section class="case-study" id="case-study-2" aria-labelledby="case-study-2-heading">
+      <div class="container">
+        <div class="case-study-inner">
+          <div class="case-study-head">
+            <p class="work-category">Featured Mandate &nbsp;·&nbsp; Recent &nbsp;·&nbsp; Small-scale, fast recovery</p>
+            <h2 id="case-study-2-heading">A different shape —<br>3.8 to a straight <em>5.0.</em></h2>
+            <p class="case-study-context">A developer's two-app portfolio — a utility and a casual puzzle game — sitting on thin, sub-4.0 review bases. At small scale the rating moves fast in both directions: a handful of poor reviews sets the number, and the same leverage recovers it. Both apps were carried to a straight 5.0&#9733;, their review bases growing from roughly 100 to 401 and 510 ratings as the rating turned. Drag the marker to see the trajectory.</p>
+          </div>
+
+          <div class="tj-wrap" aria-label="Interactive rating trajectory, 3.8 to 5.0">
+            <div class="tj-chart" id="tjChart">
+              <svg viewBox="0 0 520 240" id="tjSvg" role="img" aria-label="Rating trajectory climbing from 3.8 across the 4.0 install-conversion line to a held 5.0.">
+                <defs>
+                  <linearGradient id="tjFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c9a84c" stop-opacity=".35"/>
+                    <stop offset="1" stop-color="#c9a84c" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line class="tj-grid" x1="20" y1="60" x2="500" y2="60"/>
+                <line class="tj-grid" x1="20" y1="200" x2="500" y2="200"/>
+                <line class="tj-line-4" x1="20" y1="120" x2="500" y2="120"/>
+                <text x="24" y="114" fill="#cf6a43" font-size="9" font-family="Inter" letter-spacing=".1em">4.0 · INSTALL-CONVERSION LINE</text>
+                <path class="tj-area" id="tjArea"/>
+                <path class="tj-curve" id="tjCurve"/>
+                <circle class="tj-ring" id="tjRing" r="11"/>
+                <circle class="tj-dot" id="tjDot" r="6"/>
+              </svg>
+              <p class="tj-hint"><b>Drag</b> the marker along the curve &#10229;&#10230;</p>
+            </div>
+            <div class="tj-read">
+              <p class="tj-star"><span id="tjVal">3.8</span><span class="st">&#9733;</span></p>
+              <p class="tj-state tj-below" id="tjState">Below the line · installs bounce</p>
+              <div class="tj-bars" id="tjBars">
+                <div class="tj-bar"><span>5</span><i><b></b></i></div>
+                <div class="tj-bar"><span>4</span><i><b></b></i></div>
+                <div class="tj-bar"><span>3</span><i><b></b></i></div>
+                <div class="tj-bar"><span>2</span><i><b></b></i></div>
+                <div class="tj-bar"><span>1</span><i><b></b></i></div>
+              </div>
+              <div class="tj-meta">
+                <span>Review base<b id="tjCount">~100</b></span>
+                <span>Rating<b id="tjVal2">3.8&#9733;</b></span>
+              </div>
+            </div>
+          </div>
+
+          <p class="work-note case-study-note">Representative mandate &nbsp;·&nbsp; Client identity confidential &nbsp;·&nbsp; Current ratings are publicly visible; trajectory shared with consent · The results are real.</p>
         </div>
       </div>
     </section>
@@ -528,7 +580,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
-  <script src="js/main.js?v=11" defer></script>
+  <script src="js/main.js?v=12" defer></script>
   <script src="js/ask-bubble.js?v=1" defer></script>
   <script src="js/ask.js?v=1" defer></script>
 </body>

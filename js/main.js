@@ -1406,4 +1406,223 @@
     });
   }());
 
+  // =========================================================
+  // 14. WORK — Trajectory scrubber  (drag 3.8 -> 5.0)
+  // =========================================================
+  (function initTrajectoryScrubber() {
+    var svg = document.getElementById('tjSvg');
+    if (!svg) return;
+    var chart = document.getElementById('tjChart');
+    var curve = document.getElementById('tjCurve');
+    var area  = document.getElementById('tjArea');
+    var dot   = document.getElementById('tjDot');
+    var ring  = document.getElementById('tjRing');
+    var valEl = document.getElementById('tjVal');
+    var val2  = document.getElementById('tjVal2');
+    var stateEl = document.getElementById('tjState');
+    var countEl = document.getElementById('tjCount');
+    var bars  = svg.parentNode.parentNode.querySelectorAll('#tjBars b');
+    var X0 = 20, X1 = 500;
+    function yFor(r) { return 200 - ((r - 3.6) / (5.0 - 3.6)) * 140; }
+    function pt(t) {
+      var x = X0 + (X1 - X0) * t;
+      var r = 3.8 + (5.0 - 3.8) * (t < 0.15 ? t * 0.6 : 0.09 + (t - 0.15) * 1.07);
+      r = Math.min(r, 5.0);
+      return { x: x, y: yFor(r), r: r };
+    }
+    var distFrom = [55, 20, 9, 6, 10];   // 5..1 star % at baseline
+    var distTo   = [97, 2, 0.6, 0.2, 0.2];
+    function render(t) {
+      t = Math.max(0, Math.min(1, t));
+      var tt = Math.max(t, 0.001);
+      var d = 'M ' + X0 + ' ' + pt(0).y.toFixed(1);
+      var a = 'M ' + X0 + ' 200 L ' + X0 + ' ' + pt(0).y.toFixed(1);
+      var steps = 40, i, p;
+      for (i = 1; i <= steps; i++) {
+        p = pt(tt * i / steps);
+        d += ' L ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+        a += ' L ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+      }
+      var end = pt(tt);
+      a += ' L ' + end.x.toFixed(1) + ' 200 Z';
+      curve.setAttribute('d', d);
+      area.setAttribute('d', a);
+      dot.setAttribute('cx', end.x); dot.setAttribute('cy', end.y);
+      ring.setAttribute('cx', end.x); ring.setAttribute('cy', end.y);
+      var r = end.r;
+      valEl.textContent = r.toFixed(1);
+      if (val2) val2.textContent = r.toFixed(1) + '★';
+      if (countEl) countEl.textContent = '~' + Math.round(100 + (510 - 100) * t);
+      var above = r >= 4.0;
+      stateEl.textContent = above ? 'Above the line · installs convert' : 'Below the line · installs bounce';
+      stateEl.className = 'tj-state ' + (above ? 'tj-above' : 'tj-below');
+      for (i = 0; i < bars.length; i++) {
+        bars[i].style.width = (distFrom[i] + (distTo[i] - distFrom[i]) * t) + '%';
+      }
+    }
+    function tFromEvent(e) {
+      var rect = svg.getBoundingClientRect();
+      var cx = (e.touches ? e.touches[0].clientX : e.clientX);
+      return (((cx - rect.left) / rect.width * 520) - X0) / (X1 - X0);
+    }
+    var drag = false;
+    chart.addEventListener('pointerdown', function (e) { drag = true; render(tFromEvent(e)); e.preventDefault(); });
+    window.addEventListener('pointermove', function (e) { if (drag) render(tFromEvent(e)); });
+    window.addEventListener('pointerup', function () { drag = false; });
+    render(0);
+  }());
+
+  // =========================================================
+  // 15. SERVICES — Install-conversion gauge  (drag needle)
+  // =========================================================
+  (function initInstallGauge() {
+    var svg = document.getElementById('icgSvg');
+    if (!svg) return;
+    var stage = document.getElementById('icgStage');
+    var track = document.getElementById('icgTrack');
+    var fill  = document.getElementById('icgFill');
+    var needle = document.getElementById('icgNeedle');
+    var hub = document.getElementById('icgHub');
+    var valT = document.getElementById('icgVal');
+    var thr = document.getElementById('icgThresh');
+    var thrL = document.getElementById('icgThreshLab');
+    var title = document.getElementById('icgTitle');
+    var state = document.getElementById('icgState');
+    var desc = document.getElementById('icgDesc');
+    var cx = 150, cy = 150, r = 118;
+    var AMBER = '#cf6a43', GREEN = '#6fae7d';
+    function polar(ang) {
+      return { x: cx + r * Math.cos(ang * Math.PI / 180), y: cy - r * Math.sin(ang * Math.PI / 180) };
+    }
+    function arc(a0, a1) {
+      var p0 = polar(a0), p1 = polar(a1);
+      var large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+      var sweep = a1 < a0 ? 1 : 0;
+      return 'M ' + p0.x.toFixed(1) + ' ' + p0.y.toFixed(1) + ' A ' + r + ' ' + r + ' 0 ' + large + ' ' + sweep + ' ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1);
+    }
+    function angFor(v) { return 180 - (v / 5) * 180; }
+    track.setAttribute('d', arc(180, 0));
+    var ta = angFor(4.0), tp = polar(ta);
+    var tpIn = { x: cx + (r - 20) * Math.cos(ta * Math.PI / 180), y: cy - (r - 20) * Math.sin(ta * Math.PI / 180) };
+    thr.setAttribute('x1', tpIn.x); thr.setAttribute('y1', tpIn.y);
+    thr.setAttribute('x2', tp.x); thr.setAttribute('y2', tp.y);
+    var tl = { x: cx + (r + 12) * Math.cos(ta * Math.PI / 180), y: cy - (r + 12) * Math.sin(ta * Math.PI / 180) };
+    thrL.setAttribute('x', tl.x); thrL.setAttribute('y', tl.y);
+    hub.setAttribute('cx', cx); hub.setAttribute('cy', cy);
+    function render(v) {
+      v = Math.max(0, Math.min(5, v));
+      var a = angFor(v);
+      fill.setAttribute('d', arc(180, a));
+      var above = v >= 4.0, col = above ? GREEN : AMBER;
+      fill.setAttribute('stroke', col); needle.setAttribute('stroke', col); hub.setAttribute('stroke', col);
+      needle.setAttribute('x1', cx); needle.setAttribute('y1', cy);
+      needle.setAttribute('x2', cx + (r - 26) * Math.cos(a * Math.PI / 180));
+      needle.setAttribute('y2', cy - (r - 26) * Math.sin(a * Math.PI / 180));
+      valT.innerHTML = v.toFixed(1) + '<tspan class="st"> ★</tspan>';
+      title.textContent = above ? 'Converting' : 'Trust penalty';
+      title.style.color = col;
+      state.textContent = above ? 'Installs convert · spend works' : 'Installs bounce · spend leaks';
+      state.style.color = col;
+      desc.textContent = above
+        ? 'Above 4.0 the storefront stops taxing you. Paid traffic converts and the rating compounds in your favour.'
+        : 'Below 4.0 every visit is discounted by doubt. The same ad spend returns fewer installs — a tax you pay daily.';
+    }
+    function fromEvent(e) {
+      var rect = svg.getBoundingClientRect();
+      var px = ((e.touches ? e.touches[0].clientX : e.clientX) - rect.left) / rect.width * 300;
+      var py = ((e.touches ? e.touches[0].clientY : e.clientY) - rect.top) / rect.height * 190;
+      var ang = Math.atan2(cy - py, px - cx) * 180 / Math.PI;
+      if (ang < 0) ang = 0; if (ang > 180) ang = 180;
+      return (180 - ang) / 180 * 5;
+    }
+    var drag = false;
+    stage.addEventListener('pointerdown', function (e) { drag = true; render(fromEvent(e)); e.preventDefault(); });
+    window.addEventListener('pointermove', function (e) { if (drag) render(fromEvent(e)); });
+    window.addEventListener('pointerup', function () { drag = false; });
+    render(3.7);
+  }());
+
+  // =========================================================
+  // 16. ABOUT — Accountability constellation
+  // =========================================================
+  (function initConstellation() {
+    var stage = document.getElementById('accStage');
+    if (!stage) return;
+    var svg = document.getElementById('accLinks');
+    var btn = document.getElementById('accBtn');
+    var centerLab = document.getElementById('accCenterLab');
+    var sats = [].slice.call(stage.querySelectorAll('.acc-node.sat'));
+    function draw() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var box = stage.getBoundingClientRect();
+      var center = { x: box.width / 2, y: box.height / 2 };
+      sats.forEach(function (s, i) {
+        var b = s.getBoundingClientRect();
+        var x = b.left - box.left + b.width / 2;
+        var y = b.top - box.top + b.height / 2;
+        var l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        l.setAttribute('x1', center.x); l.setAttribute('y1', center.y);
+        l.setAttribute('x2', x); l.setAttribute('y2', y);
+        l.setAttribute('class', 'acc-link');
+        svg.appendChild(l);
+        s.addEventListener('mouseenter', function () { if (!stage.classList.contains('owned')) l.classList.add('lit'); });
+        s.addEventListener('mouseleave', function () { if (!stage.classList.contains('owned')) l.classList.remove('lit'); });
+      });
+    }
+    draw();
+    window.addEventListener('resize', draw);
+    window.addEventListener('load', draw);
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var owned = stage.classList.toggle('owned');
+        centerLab.textContent = owned ? 'RIENVOR' : 'RATING ★';
+        btn.textContent = owned ? 'Reset' : 'Assign the owner →';
+        sats.forEach(function (s) {
+          var tip = s.querySelector('.acc-tip');
+          if (tip) tip.textContent = owned ? 'owned' : 'not my job';
+        });
+      });
+    }
+  }());
+
+  // =========================================================
+  // 17. CONTACT — First-contact path (calm auto-advancing stepper)
+  // =========================================================
+  (function initContactPath() {
+    var root = document.getElementById('cpath');
+    if (!root) return;
+    var fill = document.getElementById('cpathFill');
+    var steps = [].slice.call(root.querySelectorAll('.cpath-step'));
+    if (!steps.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fills = ['0%', '50%', '100%'];
+    function setActive(i) {
+      steps.forEach(function (s, idx) { s.classList.toggle('is-active', idx === i); });
+      if (fill) fill.style.width = fills[i] || '0%';
+    }
+    if (reduce) {
+      steps.forEach(function (s) { s.classList.add('is-active'); });
+      if (fill) fill.style.width = '100%';
+      return;
+    }
+    var cur = 0, timer = null;
+    function tick() { cur = (cur + 1) % steps.length; setActive(cur); }
+    function start() { stop(); timer = setInterval(tick, 2600); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    steps.forEach(function (s, idx) {
+      s.addEventListener('mouseenter', function () { stop(); cur = idx; setActive(cur); });
+      s.addEventListener('mouseleave', start);
+    });
+    setActive(0);
+    // Only run the cycle while the section is in view
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { start(); } else { stop(); } });
+      }, { threshold: 0.35 });
+      io.observe(root);
+    } else {
+      start();
+    }
+  }());
+
 }());
