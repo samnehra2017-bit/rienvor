@@ -55,12 +55,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://rienvor.com/insight-reputation-as-infrastructure</loc>
-    <lastmod>2026-06-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://rienvor.com/insight-why-acquisition-metrics-mislead-founders</loc>
     <lastmod>2026-06-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -68,24 +62,6 @@
   </url>
   <url>
     <loc>https://rienvor.com/insight-the-diagnostic-before-the-prescription</loc>
-    <lastmod>2026-06-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rienvor.com/insight-organic-authority-as-a-compounding-asset</loc>
-    <lastmod>2026-06-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rienvor.com/insight-the-accountability-gap-in-strategic-advisory</loc>
-    <lastmod>2026-06-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rienvor.com/insight-strategic-clarity-under-uncertainty</loc>
     <lastmod>2026-06-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -119,5 +95,11 @@
     <lastmod>2026-05-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rienvor.com/rating-movers</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

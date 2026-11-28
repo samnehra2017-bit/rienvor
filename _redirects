@@ -1,1 +1,16 @@
 https://www.rienvor.com/* https://rienvor.com/:splat 301
+
+# Aliases people actually type or that have been written into outreach.
+# The rating tool lives at /health-check; these are the names it gets called.
+/rating-check      /health-check  301
+/rating-health-check /health-check  301
+/check             /health-check  301
+/free-rating-check /health-check  301
+
+# Retired essays (2026-11-29). They drifted off the ratings positioning —
+# search authority, reputation management, generic advisory. Redirected rather
+# than deleted so no indexed URL 404s and the link equity lands somewhere real.
+/insight-reputation-as-infrastructure                 /insight-the-4-0-trust-threshold  301
+/insight-organic-authority-as-a-compounding-asset     /blog                             301
+/insight-the-accountability-gap-in-strategic-advisory /about                            301
+/insight-strategic-clarity-under-uncertainty          /about                            301

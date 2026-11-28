@@ -9,6 +9,8 @@ RIENVOR is a confidential, founder-led advisory run by Sameer Nehra. It works on
 
 The practice is deliberately boutique and confidential: client names are never disclosed. What is shared publicly is the thinking — frameworks, diagnosis, and the economics of the rating layer. How a rating is moved (the delivery method) is the private, paid part of an engagement and is not described publicly.
 
+Public data: RIENVOR publishes an open observation panel of 75 Indian consumer Android apps at https://rienvor.com/rating-movers, recording each app's Google Play aggregate rating over time. The panel is observational and contains no clients; it exists so the practice's claims about rating behaviour can be checked against public numbers.
+
 Who it is for: founders and growth leaders at consumer app businesses whose store rating sits below ~4.0, where install conversion is measurably suppressed.
 
 ## Key pages

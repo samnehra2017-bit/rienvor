@@ -1698,4 +1698,16 @@
     }
   }());
 
+  // =========================================
+  // SERVICE WORKER
+  // Registered only on https (and localhost, which browsers treat as secure).
+  // sw.js is network-first for pages and never touches /api/, so a stale
+  // rating can't be served. Registration failure is non-fatal by design.
+  // =========================================
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () { /* no-op */ });
+    });
+  }
+
 }());

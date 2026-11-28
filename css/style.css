@@ -2619,6 +2619,17 @@ textarea { resize: vertical; min-height: 130px; }
   color: var(--text-muted);
 }
 
+/* Visible publication date. Undated writing reads as abandoned, and crawlers
+   have no reason to trust the JSON-LD date if the page itself never says it. */
+.article-meta {
+  margin-top: var(--sp-3);
+  font-size: var(--text-xs, 0.8rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
 .article-body p {
   font-size: var(--text-sm);
   line-height: 1.9;
@@ -2916,6 +2927,70 @@ textarea { resize: vertical; min-height: 130px; }
   background: var(--accent);
   opacity: 0.45;
 }
+
+/* ── Rating Movers (open data panel) ───────────────────────────────── */
+.mv-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0 0;
+}
+
+.mv-list li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--sp-2);
+  align-items: baseline;
+  padding: var(--sp-1) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.mv-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-delta { font-variant-numeric: tabular-nums; font-weight: 600; }
+.mv-now { font-variant-numeric: tabular-nums; opacity: 0.7; min-width: 3.5em; text-align: right; }
+
+.mv-delta.up, td.num.up { color: #5fa777; }
+.mv-delta.down, td.num.down { color: #c2685f; }
+
+.mv-table-wrap {
+  overflow-x: auto;
+  margin-top: var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.mv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.mv-table th,
+.mv-table td {
+  padding: var(--sp-1) var(--sp-2);
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.mv-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  font-size: var(--text-xs, 0.78rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.mv-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.mv-table .mv-app { white-space: normal; min-width: 14rem; color: var(--text); }
+.mv-table .mv-installs { opacity: 0.6; }
+.mv-table tbody tr:last-child td { border-bottom: 0; }
 
 /* About-grid spacing override for selector/confidentiality pair */
 .services-model .about-grid {
