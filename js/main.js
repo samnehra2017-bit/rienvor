@@ -44,6 +44,56 @@
   }
 
   // =========================================
+  // 0a. BACK-BUTTON GUARD  (app-wide back handling)
+  // In an installed PWA (display: standalone) the hardware/gesture
+  // Back button pops browser history. Overlays (nav drawer, modal,
+  // WhatsApp confirm) that don't touch history get skipped — so Back
+  // exits the app instead of closing them.
+  //
+  // This guard pushes one history entry per open overlay. Back then
+  // pops that entry and runs the overlay's dismiss handler instead of
+  // leaving the page. Only once nothing is open does Back navigate to
+  // the previous page (or exit, if this is the first history entry).
+  //
+  // Contract:
+  //   backGuard.push(closeFn)   — call when an overlay OPENS
+  //   backGuard.remove(closeFn) — call when it closes via its own
+  //                               control (button / ESC / backdrop)
+  // The SAME function reference must be used for both calls.
+  // =========================================
+
+  var backGuard = (function () {
+    var stack = [];        // dismiss callbacks; last = topmost overlay
+    var suppress = false;  // true while WE call history.back() ourselves
+
+    window.addEventListener('popstate', function () {
+      // Our own history.back() (from remove) — swallow it, don't dismiss.
+      if (suppress) { suppress = false; return; }
+
+      if (stack.length) {
+        var close = stack.pop();
+        if (typeof close === 'function') close();
+      }
+      // Empty stack: let the browser perform its normal Back navigation.
+    });
+
+    return {
+      push: function (closeFn) {
+        stack.push(closeFn);
+        history.pushState({ rvOverlay: true }, '');
+      },
+      remove: function (closeFn) {
+        var idx = stack.lastIndexOf(closeFn);
+        if (idx === -1) return;      // already popped by Back — nothing to sync
+        stack.splice(idx, 1);
+        // Consume the phantom history entry without re-triggering dismiss.
+        suppress = true;
+        history.back();
+      }
+    };
+  }());
+
+  // =========================================
   // 0b. SCROLL PROGRESS INDICATOR
   // Thin top bar reflecting reading position.
   // =========================================
@@ -86,6 +136,9 @@
   // Tracks whether nav is open — single source of truth
   var navIsOpen = false;
 
+  // Stable reference used by the Back guard (must match push/remove).
+  function navBackClose() { closeNav(false); }
+
   function openNav() {
     if (!navToggle || !mainNav || navIsOpen) return;
     navIsOpen = true;
@@ -102,6 +155,9 @@
     navToggle.setAttribute('aria-expanded', 'true');
     navToggle.setAttribute('aria-label', 'Close navigation menu');
 
+    // Register with Back guard: Back now closes the drawer, not the app.
+    backGuard.push(navBackClose);
+
     // Move focus to first nav link
     var firstLink = mainNav.querySelector('a');
     if (firstLink) {
@@ -113,6 +169,9 @@
   function closeNav(restoreFocus) {
     if (!navToggle || !mainNav || !navIsOpen) return;
     navIsOpen = false;
+
+    // Keep the Back-guard history entry in sync (no-op if Back closed us).
+    backGuard.remove(navBackClose);
 
     mainNav.classList.remove('active');
     // Restore inert: drawer is now inaccessible to keyboard/AT
@@ -188,6 +247,9 @@
   var modalFocusableEls  = [];
   var modalIsOpen        = false;
 
+  // Stable reference used by the Back guard (must match push/remove).
+  function modalBackClose() { closeModal(); }
+
   // Focus trap handler — scoped to modal lifecycle
   function modalTrapFocus(e) {
     if (!modalIsOpen || !modalFocusableEls.length) return;
@@ -237,11 +299,17 @@
     }
 
     document.addEventListener('keydown', modalTrapFocus);
+
+    // Register with Back guard: Back now closes the modal, not the app.
+    backGuard.push(modalBackClose);
   }
 
   function closeModal() {
     if (!modal || !modalIsOpen) return;
     modalIsOpen = false;
+
+    // Keep the Back-guard history entry in sync (no-op if Back closed us).
+    backGuard.remove(modalBackClose);
 
     modal.classList.remove('active');
     document.removeEventListener('keydown', modalTrapFocus);
@@ -311,10 +379,13 @@
     var waIsExpanded = false;
 
     function collapseWa() {
+      var wasExpanded = waIsExpanded;
       waBtn.classList.remove('expanded');
       waBtn.setAttribute('aria-expanded', 'false');
       waBtn.textContent = 'Message us';
       waIsExpanded = false;
+      // Sync Back guard only if we were actually expanded (skips init call).
+      if (wasExpanded) backGuard.remove(collapseWa);
     }
 
     function expandWa() {
@@ -322,6 +393,8 @@
       waBtn.setAttribute('aria-expanded', 'true');
       waBtn.textContent = 'Open WhatsApp';
       waIsExpanded = true;
+      // Register with Back guard: Back now collapses the confirm, not exit.
+      backGuard.push(collapseWa);
     }
 
     collapseWa();
