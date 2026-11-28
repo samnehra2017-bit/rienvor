@@ -2889,6 +2889,34 @@ textarea { resize: vertical; min-height: 130px; }
   opacity: 0.45;
 }
 
+/* "What I will not do" — scope list on About.
+   Reuses the .service-pillar dash marker so the idiom stays consistent. */
+.wont-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0 0 var(--sp-3);
+}
+
+.wont-list li {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+  padding: var(--sp-1) 0 var(--sp-1) var(--sp-3);
+  position: relative;
+}
+
+.wont-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 10px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.45;
+}
+
 /* About-grid spacing override for selector/confidentiality pair */
 .services-model .about-grid {
   margin-top: var(--sp-8);

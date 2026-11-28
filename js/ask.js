@@ -321,8 +321,8 @@ const KB = [
     keys:["haven't heard","havent heard","never heard","why haven't i heard","why havent i heard","not heard of you",
           "heard of rienvor","are you new","new company","who are you guys","obscure","cant find you","can't find much",
           "no reviews online","first time hearing"],
-    a:`<p>RIENVOR is deliberately small. Rather than scaling into a big agency, it's a founder-led specialist practice focused on one problem, the app-store rating layer.</p>
-       <p>Most work comes through direct relationships rather than public marketing, so it's completely normal if this is the first time you're hearing about it.</p>`,
+    a:`<p>Fair question. Sameer never names clients, doesn't speak at conferences, and has put close to zero hours into brand marketing. The practice grows by word of mouth from founders whose ratings went up.</p>
+       <p>It's a deliberate trade with a real cost: the confidentiality that makes the work possible is the same thing that keeps the practice quiet. What you can check without taking anyone's word for it is the free rating check on this site, which runs on live Play Store data.</p>`,
     related:["Is RIENVOR legit?","What services do you provide?","How do I get in touch?"]
   },
   {
@@ -512,7 +512,7 @@ function ask(text){
 
 document.getElementById('send').onclick = ()=> ask(input.value);
 input.addEventListener('keydown', e=>{ if(e.key==='Enter') ask(input.value); });
-addBot({ a:`<p>Hey, glad you're here. What can I help you with today? I can answer questions about ratings, recovery, pricing, or how RIENVOR works.</p>`,
+addBot({ a:`<p>Ask me about ratings, how recovery works, or what it costs. I am a curated answer bank, not a chatbot pretending to be Sameer, so if your question is specific to your app I will hand you to him rather than guess.</p>`,
          related:["Why is my rating stuck?","How does recovery work?","What does it cost to work with you?"] });
 
 })();
