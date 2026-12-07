@@ -89,6 +89,15 @@
         // Consume the phantom history entry without re-triggering dismiss.
         suppress = true;
         history.back();
+      },
+      // Forget an overlay WITHOUT consuming its history entry. For the one
+      // case where we are leaving the page anyway: calling history.back()
+      // there races the link's own navigation, and back() wins whenever the
+      // next page takes longer to commit than the call takes to fire — i.e.
+      // always, on a phone. The phantom entry is discarded by the navigation.
+      drop: function (closeFn) {
+        var idx = stack.lastIndexOf(closeFn);
+        if (idx !== -1) stack.splice(idx, 1);
       }
     };
   }());
@@ -166,12 +175,15 @@
     }
   }
 
-  function closeNav(restoreFocus) {
+  function closeNav(restoreFocus, keepHistory) {
     if (!navToggle || !mainNav || !navIsOpen) return;
     navIsOpen = false;
 
     // Keep the Back-guard history entry in sync (no-op if Back closed us).
-    backGuard.remove(navBackClose);
+    // keepHistory: we are navigating away, so drop the entry instead of
+    // stepping back over it. See backGuard.drop.
+    if (keepHistory) backGuard.drop(navBackClose);
+    else backGuard.remove(navBackClose);
 
     mainNav.classList.remove('active');
     // Restore inert: drawer is now inaccessible to keyboard/AT
@@ -217,12 +229,22 @@
       }
     });
 
-    // Any nav link tap closes the drawer
+    // Any nav link tap closes the drawer.
+    //
+    // This used to close on an 80ms timer, which called history.back() to
+    // consume the guard entry — straight into the navigation the tap had
+    // just started. On a phone the next page never commits inside 80ms, so
+    // back() won every time and the links looked dead. Close immediately,
+    // and when we are leaving the page drop the guard entry rather than
+    // stepping back over it.
     var navLinks = mainNav.querySelectorAll('a');
     navLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        // Small delay allows navigation to begin before closing
-        setTimeout(function () { closeNav(false); }, 80);
+      link.addEventListener('click', function (e) {
+        var href = link.getAttribute('href') || '';
+        var staysOnPage = href === '' || href.charAt(0) === '#' ||
+                          link.target === '_blank' || e.defaultPrevented ||
+                          e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0;
+        closeNav(false, !staysOnPage);
       });
     });
   }
