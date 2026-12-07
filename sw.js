@@ -14,12 +14,12 @@
  * Bump CACHE_VERSION on any deploy that changes what should be re-fetched.
  */
 
-var CACHE_VERSION = 'rienvor-v1';
+var CACHE_VERSION = 'rienvor-v2';
 var OFFLINE_URL = '/404';
 
 var PRECACHE = [
   '/',
-  '/css/style.css?v=13',
+  '/css/style.css?v=14',
   '/js/main.js?v=14'
 ];
 

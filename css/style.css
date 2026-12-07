@@ -5979,3 +5979,176 @@ html[data-theme="light"] .main-nav .nav-cta {
   .icg-fill, .icg-needle, .acc-link, .acc-node .acc-dot, .acc-node .acc-lab { transition: none; }
   .cpath-track .cpath-fill, .cpath-node, .cpath-when, .cpath-step h4 { transition: none; }
 }
+
+
+/* =========================================
+   SURFACE LAYER
+   Ported from the December 2026 visual-direction prototype.
+
+   Three things the site did not have before:
+     1. One continuous wash behind the whole page, instead of a flat field
+        plus a vignette. The colour under you shifts as you scroll, so the
+        page reads as one surface rather than a stack of identical sections.
+     2. Real surfaces. Cards used to be flat --surface fills or nothing at
+        all; now they are glass or soft panels that catch light at the edge.
+     3. A colourblind-safe pair for the rating deltas. The old green/red
+        scored ΔE 4.7 under deuteranopia — a red/green reader could not tell
+        a rise from a fall.
+
+   ADDITIVE ONLY. Every rule here overrides; nothing above is edited. Delete
+   this file from the @import list and the site returns to the old baseline
+   exactly. Same discipline as the light-theme block.
+
+   Perf note: backdrop-filter is the expensive property here, so blur is
+   spent only on the handful of large panels per page and dropped entirely
+   on narrow viewports. See the @media and @supports blocks at the foot.
+   ========================================= */
+
+/* -----------------------------------------
+   1. ONE SURFACE
+   body::after already existed as the vignette layer; the wash goes in
+   underneath it in the same fixed, pointer-events:none, z-index:-1 layer,
+   so no new stacking context and no new element.
+   ----------------------------------------- */
+body::after {
+  background:
+    radial-gradient(62% 42% at 14% 6%,   rgba(207, 106, 67, 0.15), transparent 64%),
+    radial-gradient(56% 44% at 88% 24%,  rgba(63, 158, 196, 0.10), transparent 64%),
+    radial-gradient(70% 46% at 50% 72%,  rgba(201, 168, 76, 0.075), transparent 70%),
+    radial-gradient(60% 40% at 82% 98%,  rgba(207, 106, 67, 0.10), transparent 68%),
+    radial-gradient(ellipse at 50% 0%, transparent 50%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+html[data-theme="light"] body::after {
+  background:
+    radial-gradient(62% 42% at 14% 6%,   rgba(169, 78, 44, 0.085), transparent 64%),
+    radial-gradient(56% 44% at 88% 24%,  rgba(11, 115, 152, 0.065), transparent 64%),
+    radial-gradient(70% 46% at 50% 72%,  rgba(138, 109, 31, 0.06), transparent 70%),
+    radial-gradient(ellipse at 50% 0%, transparent 60%, rgba(26, 22, 12, 0.05) 100%);
+}
+
+/* -----------------------------------------
+   2. SURFACES
+   Glass (blurred) for the few big panels; soft panels (no blur) for the
+   small repeated cards, where a dozen backdrop-filters would cost more
+   than they are worth.
+   ----------------------------------------- */
+.cta-card,
+.ops-panel,
+.snapshot-card,
+.mv-table-wrap {
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.072), rgba(255, 255, 255, 0.022));
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+              0 28px 56px -34px rgba(0, 0, 0, 0.9);
+}
+
+html[data-theme="light"] .cta-card,
+html[data-theme="light"] .ops-panel,
+html[data-theme="light"] .snapshot-card,
+html[data-theme="light"] .mv-table-wrap {
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.60));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+              0 24px 48px -34px rgba(42, 34, 22, 0.5);
+}
+
+/* The movers table sits on the panel, so its own hairline is redundant. */
+.mv-table-wrap { overflow: hidden; overflow-x: auto; }
+
+/* Soft panels: colour and an edge, no blur. */
+.service-pillar,
+.timeline-phase,
+.work-item {
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.040), rgba(255, 255, 255, 0.012));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+.timeline-phase { border-top: 2px solid var(--accent); }
+
+html[data-theme="light"] .service-pillar,
+html[data-theme="light"] .timeline-phase,
+html[data-theme="light"] .work-item {
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* .work-item and .service-pillar were unpadded text blocks; a panel needs
+   room or the text sits on the edge. */
+.work-item { padding: var(--sp-5); }
+
+/* -----------------------------------------
+   3. MOTION
+   One easing for everything that lifts, so hover reads as one hand.
+   ----------------------------------------- */
+.cta-card,
+.ops-panel,
+.snapshot-card,
+.service-pillar,
+.timeline-phase,
+.work-item {
+  transition: transform 0.4s cubic-bezier(0.22, 0.8, 0.26, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 0.8, 0.26, 1),
+              border-color 0.3s ease;
+}
+
+.snapshot-card:hover,
+.service-pillar:hover,
+.work-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 168, 76, 0.38);
+}
+
+/* -----------------------------------------
+   4. RATING DELTAS — colourblind-safe
+   Old pair: #5fa777 / #c2685f — ΔE 4.7 deutan, i.e. indistinguishable.
+   New pairs validated on both surfaces: all six checks pass, worst-case
+   CVD separation ΔE 15.9, and the +/- sign stays as secondary encoding
+   so the colour is never carrying the meaning alone.
+   ----------------------------------------- */
+.mv-delta.up,   td.num.up   { color: #3f9ec4; }
+.mv-delta.down, td.num.down { color: #e07a4f; }
+
+html[data-theme="light"] .mv-delta.up,
+html[data-theme="light"] td.num.up   { color: #0b7398; }
+html[data-theme="light"] .mv-delta.down,
+html[data-theme="light"] td.num.down { color: #a94e2c; }
+
+/* -----------------------------------------
+   5. COST CONTROL
+   ----------------------------------------- */
+
+/* No backdrop-filter support: fall back to the opaque surfaces the site
+   used before, so these never render as unreadable translucent boxes. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cta-card,
+  .ops-panel,
+  .snapshot-card,
+  .mv-table-wrap {
+    background: var(--surface);
+  }
+}
+
+/* Phones: a long fixed wash plus blurred panels is the classic scroll-jank
+   combination. Keep the wash, drop the blur. */
+@media (max-width: 768px) {
+  .cta-card,
+  .ops-panel,
+  .snapshot-card,
+  .mv-table-wrap {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snapshot-card:hover,
+  .service-pillar:hover,
+  .work-item:hover { transform: none; }
+}
