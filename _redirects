@@ -20,6 +20,12 @@ https://www.rienvor.com/* https://rienvor.com/:splat 301
 /app-rating-dropped      /play-store-rating-dropped  301
 /why-did-my-rating-drop  /play-store-rating-dropped  301
 
+# Removing / reporting reviews.
+/remove-reviews            /remove-negative-reviews-play-store  301
+/remove-negative-reviews   /remove-negative-reviews-play-store  301
+/delete-app-reviews        /remove-negative-reviews-play-store  301
+/report-a-review           /remove-negative-reviews-play-store  301
+
 # Retired essays (2026-11-29). They drifted off the ratings positioning —
 # search authority, reputation management, generic advisory. Redirected rather
 # than deleted so no indexed URL 404s and the link equity lands somewhere real.
