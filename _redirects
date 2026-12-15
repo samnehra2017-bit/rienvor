@@ -7,6 +7,13 @@ https://www.rienvor.com/* https://rienvor.com/:splat 301
 /check             /health-check  301
 /free-rating-check /health-check  301
 
+# The calculator. These are the names people type for it.
+/calculator             /rating-calculator  301
+/rating-calc            /rating-calculator  301
+/app-rating-calculator  /rating-calculator  301
+/star-rating-calculator /rating-calculator  301
+/review-calculator      /rating-calculator  301
+
 # Retired essays (2026-11-29). They drifted off the ratings positioning —
 # search authority, reputation management, generic advisory. Redirected rather
 # than deleted so no indexed URL 404s and the link equity lands somewhere real.

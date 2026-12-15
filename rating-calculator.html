@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id=GTM-K2M42K7P';f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K2M42K7P');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>App Rating Calculator: 5-Star Ratings to Reach 4.0 | RIENVOR</title>
+  <meta name="description" content="Free app rating calculator for Google Play and the App Store. Enter your current rating and review count to see how many five-star ratings it takes to reach 4.0, and what a single 1-star review costs you.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://rienvor.com/rating-calculator">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <meta property="og:title" content="App Rating Calculator: 5-Star Ratings to Reach 4.0 | RIENVOR">
+  <meta property="og:description" content="Free app rating calculator for Google Play and the App Store. Enter your current rating and review count to see how many five-star ratings it takes to reach 4.0, and what a single 1-star review costs you.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rienvor.com/rating-calculator">
+  <meta property="og:image" content="https://rienvor.com/images/og-image.jpg?v=2">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="App Rating Calculator: 5-Star Ratings to Reach 4.0 | RIENVOR">
+  <meta name="twitter:description" content="Free app rating calculator for Google Play and the App Store. Enter your current rating and review count to see how many five-star ratings it takes to reach 4.0, and what a single 1-star review costs you.">
+  <meta name="twitter:image" content="https://rienvor.com/images/og-image.jpg?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=14">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://rienvor.com/rating-calculator#app",
+      "name": "App Rating Calculator",
+      "url": "https://rienvor.com/rating-calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free app rating calculator for Google Play and the App Store. Enter your current rating and review count to see how many five-star ratings it takes to reach 4.0, and what a single 1-star review costs you.",
+      "isPartOf": {
+        "@id": "https://rienvor.com/#website"
+      },
+      "publisher": {
+        "@id": "https://rienvor.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "featureList": [
+        "Calculates five-star ratings needed to reach a target app store rating",
+        "Shows how many five-star ratings offset a single 1-star review",
+        "Works for Google Play and the Apple App Store"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://rienvor.com/rating-calculator#faq",
+      "url": "https://rienvor.com/rating-calculator",
+      "isPartOf": {
+        "@id": "https://rienvor.com/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many five-star ratings do I need to go from 3.5 to 4.0?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply your rating count by the gap (0.5), then divide by the distance from 4.0 to five stars (1.0). An app at 3.5 with 10,000 ratings needs about 5,000 five-star ratings to reach 4.0. The figure is a floor, because it assumes every new rating is a five."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the formula for raising an app store rating?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "k = N * (T - R) / (5 - T), where N is the number of ratings you currently hold, R is your current average, T is your target rating, and k is the number of five-star ratings required. Both Google Play and the App Store display a weighted average, so the same arithmetic applies to each."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many five-star ratings cancel out one 1-star review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "(R - 1) / (5 - R), where R is your current rating. At 4.0 it takes three five-star ratings to absorb a single 1-star and return to where you were. At 4.5 it takes seven. The answer does not depend on how many ratings you already hold."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is 4.0 the target rather than 4.5?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Below roughly 4.0 a store rating works as a filter rather than as information, so install conversion softens and paid acquisition costs more. Above 4.0 each further tenth of a point costs progressively more ratings, because the distance from your target up to five stars is the divisor in the formula."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+  /* ---- App rating calculator (scoped) ---- */
+  .hc-tool { padding: var(--sp-6) 0 var(--sp-10); }
+  .hc-form { max-width: 860px; }
+  .hc-hint { margin-top:.9rem; color:var(--text-soft); font-size:var(--text-xs); letter-spacing:.02em; }
+
+  .rc-grid { display:grid; gap:.9rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  @media (max-width:640px){ .rc-grid { grid-template-columns:1fr; } }
+  .rc-field { display:flex; flex-direction:column; gap:.45rem; }
+  .rc-label { font-size:var(--text-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--text-soft); }
+  .rc-input { width:100%; min-width:0; background:var(--surface); border:1px solid var(--border-subtle);
+    color:var(--text); border-radius:var(--radius-sm); padding:.85rem 1rem;
+    font:400 var(--text-base)/1.4 "Inter",sans-serif; }
+  .rc-input:focus { outline:none; border-color:var(--accent); }
+
+  .rc-result { margin-top:var(--sp-5); max-width:860px; }
+  .rc-card { background:var(--surface-raised); border:1px solid var(--border-subtle);
+    border-radius:var(--radius-lg); padding:var(--sp-5); box-shadow:var(--shadow-md); }
+  .rc-card-head { font-size:var(--text-xs); letter-spacing:.12em; text-transform:uppercase;
+    color:var(--text-soft); margin:0 0 .6rem; }
+  .rc-card-body { margin:0; color:var(--text); font-size:var(--text-base); }
+  .rc-card-foot { margin:.8rem 0 0; color:var(--text-muted); font-size:var(--text-sm); line-height:1.55; }
+  .rc-big { font:600 clamp(2.6rem,9vw,4.4rem)/1 "Cormorant Garamond",serif; color:var(--accent); }
+  .rc-unit { font-size:var(--text-base); color:var(--text-muted); margin-left:.4rem; }
+  .rc-headline .rc-card-body { display:flex; align-items:baseline; flex-wrap:wrap; }
+  .rc-muted .rc-card-body { color:var(--text-muted); }
+  .rc-good .rc-big, .rc-good .rc-card-body { color:var(--text); }
+
+  .rc-sub { display:grid; gap:.9rem; grid-template-columns:1fr 1fr; margin-top:.9rem; }
+  @media (max-width:640px){ .rc-sub { grid-template-columns:1fr; } }
+  .rc-sub .rc-card { padding:var(--sp-4); }
+  .rc-sub .rc-card-body { font:600 1.5rem/1.2 "Cormorant Garamond",serif; }
+
+  .rc-caveat { margin-top:1rem; color:var(--text-soft); font-size:var(--text-xs); line-height:1.6; }
+  .rc-formula { font:500 1.35rem/1.5 "Inter",sans-serif; color:var(--accent);
+    letter-spacing:.02em; margin:1.1rem 0; }
+  </style>
+  <script>(function(){try{var t=localStorage.getItem('rv-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2M42K7P"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <a href="#main-content" class="hidden-focusable">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-container">
+      <div class="logo">
+        <a href="/" aria-label="RIENVOR — Home">RIENVOR</a><span class="page-label" aria-hidden="true">/ Rating Check</span>
+      </div>
+      <button
+        class="mobile-nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+        type="button">
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="main-navigation" class="main-nav" aria-label="Primary navigation">
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact">Contact</a>
+        <a href="/health-check" class="nav-cta">Check your rating</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="nav-overlay" aria-hidden="true" role="presentation"></div>
+
+  <main id="main-content">
+
+    <section class="page-hero" aria-labelledby="rc-hero-heading">
+      <div class="container">
+        <p class="hero-eyebrow">Free · No sign-up · Nothing stored</p>
+        <h1 id="rc-hero-heading">How many five-star ratings<br><em>do you actually need?</em></h1>
+        <p class="page-subhead">Every app store shows one number. Moving it is arithmetic, not opinion. Put your current rating and review count in below and the calculator works out the rest.</p>
+      </div>
+    </section>
+
+    <section class="hc-tool" aria-labelledby="rc-tool-heading">
+      <div class="container">
+        <h2 id="rc-tool-heading" style="position:absolute;left:-9999px">App rating calculator</h2>
+        <div class="hc-form">
+          <div class="rc-grid">
+            <label class="rc-field">
+              <span class="rc-label">Current rating</span>
+              <input id="rc-now" class="rc-input" type="number" inputmode="decimal"
+                     min="1" max="5" step="0.01" placeholder="3.42" value="3.42">
+            </label>
+            <label class="rc-field">
+              <span class="rc-label">Total ratings</span>
+              <input id="rc-count" class="rc-input" type="number" inputmode="numeric"
+                     min="1" step="1" placeholder="12500" value="12500">
+            </label>
+            <label class="rc-field">
+              <span class="rc-label">Target rating</span>
+              <input id="rc-target" class="rc-input" type="number" inputmode="decimal"
+                     min="1" max="4.99" step="0.01" placeholder="4.0" value="4.0">
+            </label>
+          </div>
+          <p class="hc-hint">Works for Google Play and the App Store. Both use a weighted average of the ratings an app holds.</p>
+        </div>
+
+        <div id="rc-result" class="rc-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="legal-page" aria-labelledby="rc-explain-heading">
+      <div class="container">
+        <div class="legal-container">
+
+          <h2 id="rc-explain-heading">How the calculation works</h2>
+          <p>A store rating is a weighted average. To raise it you are not fixing the reviews you already have, you are diluting them with new ones. The number of five-star ratings that takes is:</p>
+          <p class="rc-formula"><strong>k = N × (T − R) ÷ (5 − T)</strong></p>
+          <p>Where <strong>N</strong> is how many ratings you hold today, <strong>R</strong> is your current average, and <strong>T</strong> is the rating you are aiming at. The divisor is the part people miss: it is the distance from your target up to a perfect five. The closer your target sits to 5.0, the smaller that gap, and the more ratings each tenth of a point costs.</p>
+
+          <h2>Why 4.0 is the line worth aiming at</h2>
+          <p>Below roughly 4.0, a store rating stops being information and starts working as a filter. It is the point where a browsing user reads the number as a reason not to install, so install conversion softens and every rupee of paid acquisition buys less. Aiming at 4.5 when you sit at 3.3 is usually the wrong target. The arithmetic above will show you why: the last half-star costs more than the first.</p>
+
+          <h2>What one 1-star review costs</h2>
+          <p>There is a neat result hidden in the same formula. To absorb a single 1-star review and return to where you were, you need <strong>(R − 1) ÷ (5 − R)</strong> five-star ratings. At 4.0 that is three. At 4.5 it is seven. The answer does not depend on how many ratings you already have, which is why a high rating is harder to defend than it looks.</p>
+
+          <h2>What this number is not</h2>
+          <p>It is a floor, not a forecast. It assumes every new rating is a five, which never happens. Mixed incoming sentiment still raises an average, but it takes more volume and it moves more slowly. Google also weights recent ratings more heavily than old ones, which cuts both ways: it is why a rating can fall faster than the raw average suggests, and it is the reason recovery is possible at all. If the number were a flat lifetime mean, an app with 300,000 old ratings could never move.</p>
+          <p>So treat the output as the size of the problem, not a plan. For your live numbers rather than numbers you typed in, the <a href="/health-check">free rating health check</a> reads them straight off Google Play.</p>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="engagement-note-section" aria-labelledby="rc-next-heading">
+      <div class="container">
+        <div class="engagement-note">
+          <p class="work-category">After the arithmetic</p>
+          <h3 id="rc-next-heading" class="engagement-note-heading">The number is free.<br>Producing it is the work.</h3>
+          <p>Knowing you need 4,000 five-star ratings is the easy half. I recover app-store ratings across the 4.0 line and hold them there, founder-led, on your real users and inside platform rules. No bought or incentivised reviews, because that is what gets apps penalised.</p>
+          <p style="margin-top:1.25rem"><a href="/contact?src=rating-calculator" class="btn btn-primary" data-track="calculator-to-contact">Start a private conversation</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a href="/" class="footer-wordmark" aria-label="RIENVOR — Home">RIENVOR</a>
+            <p class="footer-descriptor">I get app-store ratings back above 4.0, then keep them there.<br>Founder-led. Client names never disclosed.</p>
+            <a href="mailto:hello@rienvor.com" class="footer-email-link" data-track="email-contact">hello@rienvor.com</a>
+          </div>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <ul class="footer-links">
+              <li><a href="/about">About</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/work">Work</a></li>
+              <li><a href="/blog">Insights</a></li>
+              <li><a href="/health-check">Rating Check</a></li>
+              <li><a href="/rating-calculator" aria-current="page">Rating Calculator</a></li>
+              <li><a href="/ask">Ask</a></li>
+              <li><a href="/rating-movers">Rating Movers</a></li>
+              <li><a href="/faq">FAQ</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">&copy; <span id="current-year">2026</span> RIENVOR. ALL RIGHTS RESERVED.</p>
+          <nav class="footer-legal-links" aria-label="Legal">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+          </nav>
+          <p class="footer-founder">FOUNDED BY SAMEER NEHRA</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=15" defer></script>
+  <script src="js/ask-bubble.js?v=1" defer></script>
+  <script src="js/ask.js?v=2" defer></script>
+  <script>
+  (function () {
+    var now    = document.getElementById('rc-now');
+    var count  = document.getElementById('rc-count');
+    var target = document.getElementById('rc-target');
+    var out    = document.getElementById('rc-result');
+    if (!now || !count || !target || !out) return;
+
+    function group(n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function card(cls, head, body, foot) {
+      return '<div class="rc-card ' + cls + '">' +
+             '<p class="rc-card-head">' + head + '</p>' +
+             '<p class="rc-card-body">' + body + '</p>' +
+             (foot ? '<p class="rc-card-foot">' + foot + '</p>' : '') +
+             '</div>';
+    }
+
+    function render() {
+      var R = parseFloat(now.value);
+      var N = parseFloat(count.value);
+      var T = parseFloat(target.value);
+
+      if (isNaN(R) || isNaN(N) || isNaN(T)) {
+        out.innerHTML = card('rc-muted', 'Waiting on your numbers',
+          'Fill in all three fields and the answer appears here.'); return;
+      }
+      if (R < 1 || R > 5 || T < 1 || T > 5) {
+        out.innerHTML = card('rc-muted', 'Out of range',
+          'A store rating sits between 1.0 and 5.0.'); return;
+      }
+      if (N < 1) {
+        out.innerHTML = card('rc-muted', 'No base yet',
+          'With no ratings on the listing there is no average to move. The first few ratings set it outright.'); return;
+      }
+      if (T >= 5) {
+        out.innerHTML = card('rc-muted', 'Not reachable',
+          'A perfect 5.0 cannot be reached by adding ratings once a single rating below five exists. Aim lower.'); return;
+      }
+      if (R >= T) {
+        out.innerHTML = card('rc-good', 'You are already there',
+          'At ' + R.toFixed(2) + ' you are at or above your target of ' + T.toFixed(2) + '.',
+          'The work at this point is holding it, not lifting it. Ratings drift down by default, because frustrated users rate and satisfied ones mostly do not.');
+        return;
+      }
+
+      // 1e-9 absorbs binary float error: 10000*(4.0-3.8) lands at 2000.0000000000002,
+      // which would otherwise ceil to 2001 and look wrong next to the worked example.
+      var k      = Math.ceil(N * (T - R) / (5 - T) - 1e-9);
+      var offset = (R - 1) / (5 - R);
+      var pct    = k / N * 100;
+
+      var scale;
+      if (pct < 10)       scale = 'That is under a tenth of your existing base, which is a realistic target.';
+      else if (pct < 50)  scale = 'That is about ' + Math.round(pct) + '% of your existing base. Reachable, but it is a campaign, not a prompt.';
+      else if (pct < 150) scale = 'That is roughly ' + Math.round(pct) + '% of every rating you have ever collected. Worth asking whether an interim target lands sooner.';
+      else                scale = 'That is around ' + Math.round(pct) + '% of your entire rating history. At this distance a lower interim target is almost always the better plan.';
+
+      var html = card('rc-headline',
+        'To reach ' + T.toFixed(2) + ' you need',
+        '<span class="rc-big">' + group(k) + '</span> <span class="rc-unit">five-star ratings</span>',
+        scale);
+
+      html += '<div class="rc-sub">';
+      html += card('', 'Starting point',
+        R.toFixed(2) + ' from ' + group(N) + ' ratings',
+        'A gap of ' + (T - R).toFixed(2) + ' to close.');
+      html += card('', 'Each 1-star costs you',
+        offset.toFixed(1) + ' five-star ratings',
+        'That is what it takes to absorb one 1-star and return to ' + R.toFixed(2) + '. It does not depend on your base size.');
+      html += '</div>';
+
+      html += '<p class="rc-caveat">This is a floor. It assumes every new rating is a five, which never happens in practice.</p>';
+      out.innerHTML = html;
+    }
+
+    [now, count, target].forEach(function (el) {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    render();
+  })();
+  </script>
+
+</body>
+</html>

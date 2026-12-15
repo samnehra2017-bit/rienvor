@@ -14,7 +14,7 @@
  * Bump CACHE_VERSION on any deploy that changes what should be re-fetched.
  */
 
-var CACHE_VERSION = 'rienvor-v3';
+var CACHE_VERSION = 'rienvor-v4';
 var OFFLINE_URL = '/404';
 
 var PRECACHE = [
