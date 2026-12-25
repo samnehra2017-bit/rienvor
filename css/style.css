@@ -2200,8 +2200,9 @@ main {
 }
 
 /* =========================================
-   BRAND FILM — short cinematic summary before the final CTA.
-   Click-to-play; the hero's phone still owns first glance.
+   BRAND FILM — short cinematic summary.
+   Click-to-play; the hero still owns the first words,
+   this sits directly under so a single scroll lands on it.
    ========================================= */
 .brand-film {
   padding: var(--sp-14) 0 var(--sp-12);
@@ -2209,6 +2210,20 @@ main {
   overflow: hidden;
   border-top: 1px solid var(--border-subtle);
 }
+
+/* High-on-page variant (right under the hero): tight top, no border,
+   so the eyebrow peeks at the fold on common desktop viewports and
+   invites a single scroll into the video itself. */
+.brand-film--top {
+  padding-top: var(--sp-4);
+  padding-bottom: var(--sp-12);
+  border-top: 0;
+}
+
+.brand-film--top .brand-film-header {
+  margin-bottom: var(--sp-5);
+}
+
 
 .brand-film::before {
   content: "";
@@ -6261,4 +6276,13 @@ html[data-theme="light"] td.num.down { color: #a94e2c; }
   .snapshot-card:hover,
   .service-pillar:hover,
   .work-item:hover { transform: none; }
+}
+
+/* Override — hero compacts on wide viewports so the brand-film eyebrow
+   clears the fold. Lives at the end so it beats the earlier shorthand
+   `.hero--home { padding: ... }` without needing !important. */
+@media (min-width: 901px) {
+  .hero.hero--home {
+    padding-bottom: var(--sp-6);
+  }
 }
