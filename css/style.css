@@ -2200,6 +2200,116 @@ main {
 }
 
 /* =========================================
+   BRAND FILM — short cinematic summary before the final CTA.
+   Click-to-play; the hero's phone still owns first glance.
+   ========================================= */
+.brand-film {
+  padding: var(--sp-14) 0 var(--sp-12);
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.brand-film::before {
+  content: "";
+  position: absolute;
+  inset: -10% -10%;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(201, 168, 76, 0.05), transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(201, 168, 76, 0.035), transparent 60%);
+  pointer-events: none;
+}
+
+.brand-film > .container { position: relative; }
+
+.brand-film-header {
+  text-align: center;
+  margin-bottom: var(--sp-7);
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.brand-film-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.7;
+  margin-bottom: var(--sp-3);
+}
+
+.brand-film-stage {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.brand-film-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  box-shadow:
+    0 24px 72px rgba(0, 0, 0, 0.55),
+    0 0 48px rgba(201, 168, 76, 0.06);
+}
+
+.brand-film-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.brand-film-caption {
+  margin-top: var(--sp-4);
+  text-align: center;
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.brand-film-caption a {
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+  padding-bottom: 1px;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.brand-film-caption a:hover,
+.brand-film-caption a:focus-visible {
+  color: var(--accent-hover);
+  border-color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .brand-film { padding: var(--sp-10) 0; }
+  .brand-film-frame {
+    border-radius: var(--radius-sm);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+html[data-theme="light"] .brand-film-frame {
+  border-color: rgba(138, 109, 31, 0.28);
+  box-shadow:
+    0 20px 56px rgba(20, 15, 2, 0.14),
+    0 0 40px rgba(138, 109, 31, 0.06);
+}
+
+html[data-theme="light"] .brand-film::before {
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(138, 109, 31, 0.06), transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(138, 109, 31, 0.04), transparent 60%);
+}
+
+/* =========================================
    FOOTER
    ========================================= */
 .site-footer {
